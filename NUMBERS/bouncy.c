@@ -45,5 +45,35 @@ int main() {
         printf("%d is not a bouncy number.\n", number);
     }
 
+    if (is_bouncy_array(number)) {
+        printf("%d is a bouncy number (using array method).\n", number);
+    } else {
+        printf("%d is not a bouncy number (using array method).\n", number);
+    }
     return 0;
+}
+
+//wap this using array
+int is_bouncy_array(int n) {
+    int digits[10]; // Assuming the number has at most 10 digits
+    int count = 0;
+
+    // Extract digits and store them in the array
+    while (n > 0) {
+        digits[count++] = n % 10;
+        n /= 10;
+    }
+
+    int increasing = 1, decreasing = 1;
+
+    for (int i = count - 1; i > 0; i--) {
+        if (digits[i] < digits[i - 1]) {
+            increasing = 0;
+        }
+        if (digits[i] > digits[i - 1]) {
+            decreasing = 0;
+        }
+    }
+
+    return !increasing && !decreasing;
 }
